@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blush">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <!-- TODO(security): Frame-ancestors and X-Frame-Options HTTP headers are configured in _headers and vercel.json for static hosting since <meta> CSP does not enforce frame-ancestors. No auth, DB, or file uploads exist in this static client-only app. -->
+  <title>a tiny delivery for you ✨</title>
+  <meta property="og:title" content="a tiny delivery for you ✨">
+  <meta property="og:description" content="tap to break the ice 🧊">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#fff5f8">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="stage-shell">
+    <!-- Stage 1: Break the Ice -->
+    <section id="stage-ice" class="card stage-card is-visible" aria-labelledby="ice-heading">
+      <div class="pill-badge" id="delivery-pill">a tiny delivery for you</div>
+
+      <h1 id="ice-heading" class="hero-title">
+        I didn't know how to <em class="serif-accent">text first…</em>
+      </h1>
+      <p class="hero-sub">so I made this to break the ice instead.</p>
+
+      <div class="ice-stage">
+        <button
+          type="button"
+          id="ice-btn"
+          class="ice-btn"
+          aria-label="Tap the ice cube to crack it"
+        >
+          <svg
+            class="ice-svg"
+            viewBox="0 0 220 220"
+            width="220"
+            height="220"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="ice-grad" x1="15%" y1="10%" x2="88%" y2="92%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#dff4ff" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#b8e2ff" stop-opacity="0.92" />
+              </linearGradient>
+              <linearGradient id="ice-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe7f1" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#ffd2e6" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="shine-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="110" cy="196" rx="64" ry="12" class="ice-shadow" />
+
+            <!-- Outer rounded ice cube -->
+            <rect
+              x="32"
+              y="26"
+              width="156"
+              height="156"
+              rx="38"
+              fill="url(#ice-grad)"
+              stroke="#ffffff"
+              stroke-width="4"
+            />
+
+            <!-- Inner bevel -->
+            <rect
+              x="44"
+              y="38"
+              width="132"
+              height="132"
+              rx="28"
+              fill="none"
+              stroke="#ffffff"
+              stroke-opacity="0.6"
+              stroke-width="2"
+            />
+
+            <!-- Cute tiny peeking note/heart character inside the ice -->
+            <g class="ice-character">
+              <path
+                d="M110 134 C110 134 78 114 78 93 C78 81 88 73 98 73 C104 73 108 77 110 81 C112 77 116 73 122 73 C132 73 142 81 142 93 C142 114 110 134 110 134 Z"
+                fill="url(#ice-inner)"
+                stroke="#f28ab2"
+                stroke-width="2.5"
+              />
+              <!-- Eyes -->
+              <circle cx="99" cy="96" r="3" fill="#443043" />
+              <circle cx="121" cy="96" r="3" fill="#443043" />
+              <!-- Cheeks -->
+              <ellipse cx="91" cy="102" rx="4.5" ry="2.6" fill="#ff9bc2" fill-opacity="0.7" />
+              <ellipse cx="129" cy="102" rx="4.5" ry="2.6" fill="#ff9bc2" fill-opacity="0.7" />
+              <!-- Smile -->
+              <path
+                d="M104 103 Q110 109 116 103"
+                fill="none"
+                stroke="#443043"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Specular glossy highlights -->
+            <path
+              d="M52 54 Q52 42 66 42 L106 42 Q84 56 62 78 L52 88 Z"
+              fill="url(#shine-grad)"
+            />
+            <circle cx="156" cy="58" r="6" fill="#ffffff" fill-opacity="0.75" />
+            <circle cx="164" cy="70" r="3" fill="#ffffff" fill-opacity="0.65" />
+
+            <!-- Crack layer 1 (appears on tap 1) -->
+            <g id="crack-1" class="crack-layer">
+              <path
+                d="M66 30 L84 64 L72 86 L96 102"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M84 64 L104 58"
+                fill="none"
+                stroke="#e0f4ff"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Crack layer 2 (appears on tap 2) -->
+            <g id="crack-2" class="crack-layer">
+              <path
+                d="M168 68 L138 92 L150 116 L124 142 L134 176"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="3.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M138 92 L118 84 M96 102 L114 128 L94 156"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <p id="tap-hint" class="tap-hint" aria-live="polite">
+        Tap the ice to crack it · 0 / 3
+      </p>
+    </section>
+
+    <!-- Stage 2: Note + Vibe Check -->
+    <section id="stage-note" class="card stage-card is-hidden" aria-labelledby="note-heading">
+      <div class="stage-emoji" aria-hidden="true">🫧</div>
+      <h2 id="note-heading" class="stage-title">Okay, ice officially broken.</h2>
+      <p id="intro-note" class="note-body">
+        I added you on Snap and figured a basic "hey" was way too boring. So here's a tiny website instead.
+      </p>
+      <p id="note-signature" class="note-signature is-hidden"></p>
+
+      <div class="vibe-section">
+        <p class="vibe-label">Pick a vibe so I know what to say next:</p>
+        <div class="vibe-grid" role="group" aria-label="Conversation vibe choices">
+          <button type="button" class="vibe-card" data-vibe="voicenote">
+            <span class="vibe-icon" aria-hidden="true">🎙️</span>
+            <span class="vibe-title">Texting or voice notes?</span>
+            <span class="vibe-sub">how do you actually talk?</span>
+          </button>
+
+          <button type="button" class="vibe-card" data-vibe="laugh">
+            <span class="vibe-icon" aria-hidden="true">😂</span>
+            <span class="vibe-title">Last thing you laughed at</span>
+            <span class="vibe-sub">don't overthink it</span>
+          </button>
+
+          <button type="button" class="vibe-card" data-vibe="music">
+            <span class="vibe-icon" aria-hidden="true">🎧</span>
+            <span class="vibe-title">Song on repeat?</span>
+            <span class="vibe-sub">put me onto something good</span>
+          </button>
+
+          <button type="button" class="vibe-card" data-vibe="owl">
+            <span class="vibe-icon" aria-hidden="true">🌙</span>
+            <span class="vibe-title">Night owl or early bird?</span>
+            <span class="vibe-sub">be honest</span>
+          </button>
+
+          <button type="button" class="vibe-card" data-vibe="hottake">
+            <span class="vibe-icon" aria-hidden="true">🔥</span>
+            <span class="vibe-title">Drop a hot take</span>
+            <span class="vibe-sub">something you'll defend</span>
+          </button>
+
+          <button type="button" class="vibe-card" data-vibe="surprise">
+            <span class="vibe-icon" aria-hidden="true">🎲</span>
+            <span class="vibe-title">Surprise me</span>
+            <span class="vibe-sub">tap again to shuffle</span>
+          </button>
+        </div>
+
+        <div id="vibe-prompt-box" class="vibe-prompt-box is-hidden" aria-live="polite">
+          <span id="vibe-prompt-tag" class="prompt-tag">YOUR PROMPT</span>
+          <p id="vibe-prompt-text" class="prompt-text"></p>
+          <label class="sr-only" for="vibe-answer-input">Your answer (optional)</label>
+          <textarea
+            id="vibe-answer-input"
+            class="input-field answer-textarea"
+            maxlength="180"
+            rows="2"
+            placeholder="Type your answer here (optional — prints on your receipt ✨)"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="stage-actions">
+        <button type="button" id="to-verdict-btn" class="primary-btn" disabled>
+          Next ✨
+        </button>
+        <button type="button" id="skip-vibe-btn" class="ghost-link">
+          Just rate the icebreaker →
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 3: Honest Verdict -->
+    <section id="stage-verdict" class="card stage-card is-hidden" aria-labelledby="verdict-heading">
+      <div class="top-nav-row">
+        <button type="button" id="back-to-note-btn" class="back-btn">
+          ← switch vibe
+        </button>
+      </div>
+
+      <div class="stage-emoji" aria-hidden="true">💌</div>
+      <h2 id="verdict-heading" class="stage-title">Honest verdict — did this work?</h2>
+      <p class="stage-sub">No pressure, purely scientific research.</p>
+
+      <div id="verdict-bubble" class="verdict-bubble is-hidden" aria-live="polite"></div>
+
+      <div class="verdict-actions">
+        <button type="button" id="btn-yes" class="primary-btn">
+          Okay, that was cute ✨
+        </button>
+        <button type="button" id="btn-no" class="secondary-btn">
+          Try harder 🙈
+        </button>
+      </div>
+    </section>
+
+    <!-- Stage 4: Snap Receipt Finale -->
+    <section id="stage-receipt" class="card stage-card is-hidden" aria-labelledby="receipt-heading">
+      <div class="stage-emoji" aria-hidden="true">🎉</div>
+      <h2 id="receipt-heading" class="stage-title">Mission accomplished ✨</h2>
+
+      <article id="receipt-card" class="receipt-card" aria-label="Official Icebreaker Receipt">
+        <div class="receipt-header">
+          <span class="receipt-badge">OFFICIAL ICEBREAKER RECEIPT</span>
+          <span id="receipt-date" class="receipt-date"></span>
+        </div>
+
+        <div class="receipt-divider" aria-hidden="true"></div>
+
+        <dl class="receipt-rows">
+          <div class="receipt-row">
+            <dt>STATUS</dt>
+            <dd>Ice Broken ✓</dd>
+          </div>
+          <div class="receipt-row">
+            <dt>VIBE PICKED</dt>
+            <dd id="receipt-vibe">Wildcard</dd>
+          </div>
+          <div class="receipt-row receipt-row-stacked">
+            <dt>PROMPT</dt>
+            <dd id="receipt-prompt">Just saying hi</dd>
+          </div>
+          <div id="receipt-answer-row" class="receipt-row receipt-row-stacked is-hidden">
+            <dt>YOUR ANSWER</dt>
+            <dd id="receipt-answer" class="receipt-answer-text"></dd>
+          </div>
+          <div class="receipt-row">
+            <dt>VERDICT</dt>
+            <dd id="receipt-verdict">Approved ✨</dd>
+          </div>
+          <div id="receipt-from-row" class="receipt-row is-hidden">
+            <dt>SENT BY</dt>
+            <dd id="receipt-from"></dd>
+          </div>
+        </dl>
+
+        <div class="receipt-divider" aria-hidden="true"></div>
+        <p class="receipt-footer-note">valid for 1 good conversation on snap 👻</p>
+      </article>
+
+      <div class="stage-actions">
+        <button type="button" id="copy-reply-btn" class="primary-btn">
+          Copy quick reply for Snap 👻
+        </button>
+        <a
+          id="open-snap-link"
+          class="secondary-btn preview-link-btn"
+          href="https://www.snapchat.com/add/ares.con"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Snapchat to send 👻
+        </a>
+        <p id="toast-msg" class="toast-msg" role="status" aria-live="polite"></p>
+        <p class="screenshot-hint">
+          or just screenshot this receipt &amp; send it back on Snap 📸
+        </p>
+        <button type="button" id="replay-btn" class="ghost-link">
+          Crack the ice again 🧊
+        </button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+

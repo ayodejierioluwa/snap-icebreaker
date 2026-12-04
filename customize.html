@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blush">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <!-- TODO(security): Frame-ancestors and X-Frame-Options HTTP headers are configured in _headers and vercel.json for static hosting since <meta> CSP does not enforce frame-ancestors. No auth, DB, or file uploads exist in this static client-only app. -->
+  <title>Customize Your Icebreaker Link ✨</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./customize.js" defer></script>
+</head>
+<body>
+  <main class="stage-shell customizer-shell">
+    <section class="card customizer-card" aria-labelledby="customizer-title">
+      <div class="customizer-header">
+        <div class="pill-badge">link builder</div>
+        <h1 id="customizer-title" class="stage-title">Make it personal ✨</h1>
+        <p class="stage-sub">
+          Optional — leave fields blank to use the default icebreaker, or add her name and your own note.
+        </p>
+      </div>
+
+      <form id="customizer-form" class="customizer-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="input-to">
+            Her name <span class="field-hint">(optional, max 24 chars)</span>
+          </label>
+          <input
+            id="input-to"
+            class="input-field"
+            type="text"
+            maxlength="24"
+            placeholder="e.g. Maya"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-from">
+            Your name <span class="field-hint">(optional, max 24 chars)</span>
+          </label>
+          <input
+            id="input-from"
+            class="input-field"
+            type="text"
+            maxlength="24"
+            placeholder="e.g. Jay"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-snap">
+            Your Snap username <span class="field-hint">(optional — adds a jump-back-to-Snap button)</span>
+          </label>
+          <input
+            id="input-snap"
+            class="input-field"
+            type="text"
+            maxlength="16"
+            value="ares.con"
+            placeholder="ares.con"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-note">
+            Custom note <span class="field-hint">(optional, max 140 chars)</span>
+          </label>
+          <textarea
+            id="input-note"
+            class="input-field textarea-field"
+            maxlength="140"
+            placeholder="I added you on Snap and figured a basic &quot;hey&quot; was way too boring. So here's a tiny website instead."
+          ></textarea>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Color theme</span>
+          <div class="theme-row" role="group" aria-label="Choose pastel theme">
+            <button type="button" class="theme-chip is-selected" data-theme-choice="blush">
+              <span class="swatch swatch-blush" aria-hidden="true"></span>
+              <span>Blush Ice</span>
+            </button>
+            <button type="button" class="theme-chip" data-theme-choice="lavender">
+              <span class="swatch swatch-lavender" aria-hidden="true"></span>
+              <span>Lavender Frost</span>
+            </button>
+            <button type="button" class="theme-chip" data-theme-choice="peach">
+              <span class="swatch swatch-peach" aria-hidden="true"></span>
+              <span>Peach Glow</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="output-panel">
+        <label class="field-label" for="share-url">Your shareable link</label>
+        <input
+          id="share-url"
+          class="input-field share-url-input"
+          type="text"
+          readonly
+          aria-label="Generated shareable link"
+        >
+        <div class="output-actions">
+          <button type="button" id="copy-url-btn" class="primary-btn">
+            Copy shareable link
+          </button>
+          <a
+            id="preview-link"
+            class="secondary-btn preview-link-btn"
+            href="./index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open preview ↗
+          </a>
+        </div>
+        <p id="copy-status" class="toast-msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="deploy-tip">
+        <strong>How to send it on Snapchat:</strong><br>
+        Drag this folder onto <strong>Netlify Drop</strong> (app.netlify.com/drop) or push it to <strong>Vercel / GitHub Pages</strong> to get a free <code>https://</code> link in ~15 seconds, then paste the link (with your query parameters) straight into Snap chat.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
