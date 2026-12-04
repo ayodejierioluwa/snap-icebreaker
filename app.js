@@ -83,6 +83,7 @@
 
   const DEFAULT_NOTE =
     'I added you on Snap and figured a basic "hey" was way too boring. So here\'s a tiny website instead.';
+  const DEFAULT_TO_NAME = 'Lade';
   const DEFAULT_SNAP_HANDLE = 'ares.con';
 
   function sanitizeName(raw) {
@@ -277,7 +278,7 @@
 
   function init() {
     const params = new URLSearchParams(window.location.search);
-    const toName = sanitizeName(params.get('to'));
+    const toName = sanitizeName(params.get('to')) || DEFAULT_TO_NAME;
     const fromName = sanitizeName(params.get('from'));
     const snapHandle = sanitizeSnapHandle(params.get('snap')) || DEFAULT_SNAP_HANDLE;
     const customNote = sanitizeNote(params.get('note'));
@@ -326,8 +327,9 @@
     const replayBtn = document.getElementById('replay-btn');
 
     if (toName) {
-      deliveryPill.textContent = `a tiny delivery for ${toName}`;
+      deliveryPill.textContent = `for ${toName} ✨`;
       noteHeading.textContent = `Hey ${toName}, ice officially broken.`;
+      document.title = `for ${toName} ✨`;
     }
     if (customNote) {
       introNote.textContent = customNote;

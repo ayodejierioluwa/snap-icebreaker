@@ -2,6 +2,7 @@
 
 (() => {
   const ALLOWED_THEMES = new Set(['blush', 'lavender', 'peach']);
+  const DEFAULT_TO_NAME = 'Lade';
   const DEFAULT_SNAP_HANDLE = 'ares.con';
 
   function sanitizeName(raw) {
@@ -84,7 +85,7 @@
       const noteVal = sanitizeNote(inputNote.value);
       const themeVal = sanitizeTheme(selectedTheme);
 
-      if (toVal) targetUrl.searchParams.set('to', toVal);
+      if (toVal && toVal !== DEFAULT_TO_NAME) targetUrl.searchParams.set('to', toVal);
       if (fromVal) targetUrl.searchParams.set('from', fromVal);
       if (snapVal && snapVal !== DEFAULT_SNAP_HANDLE) targetUrl.searchParams.set('snap', snapVal);
       if (noteVal) targetUrl.searchParams.set('note', noteVal);
